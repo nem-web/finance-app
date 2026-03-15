@@ -2,6 +2,17 @@ from datetime import date, datetime
 from typing import Optional
 from pydantic import BaseModel, EmailStr, field_validator
 
+SUPPORTED_CURRENCIES = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
+
+
+def validate_currency_code(v: Optional[str]) -> Optional[str]:
+    if v is None:
+        return v
+    v = v.upper()
+    if v not in SUPPORTED_CURRENCIES:
+        raise ValueError(f"Currency must be one of {SUPPORTED_CURRENCIES}")
+    return v
+
 
 # ── Currency ──────────────────────────────────────────────────────────────────
 
@@ -26,11 +37,7 @@ class UserRegister(BaseModel):
     @field_validator("preferred_currency")
     @classmethod
     def validate_currency(cls, v: str) -> str:
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)  # type: ignore[return-value]
 
 
 class UserLogin(BaseModel):
@@ -55,13 +62,7 @@ class UserUpdate(BaseModel):
     @field_validator("preferred_currency")
     @classmethod
     def validate_currency(cls, v: Optional[str]) -> Optional[str]:
-        if v is None:
-            return v
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)
 
 
 class PasswordChange(BaseModel):
@@ -137,11 +138,7 @@ class TransactionCreate(BaseModel):
     @field_validator("currency")
     @classmethod
     def validate_currency(cls, v: str) -> str:
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)  # type: ignore[return-value]
 
 
 class TransactionUpdate(BaseModel):
@@ -169,13 +166,7 @@ class TransactionUpdate(BaseModel):
     @field_validator("currency")
     @classmethod
     def validate_currency(cls, v: Optional[str]) -> Optional[str]:
-        if v is None:
-            return v
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)
 
 
 class CategoryInfo(BaseModel):
@@ -227,11 +218,7 @@ class BudgetCreate(BaseModel):
     @field_validator("currency")
     @classmethod
     def validate_currency(cls, v: str) -> str:
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)  # type: ignore[return-value]
 
 
 class BudgetUpdate(BaseModel):
@@ -257,13 +244,7 @@ class BudgetUpdate(BaseModel):
     @field_validator("currency")
     @classmethod
     def validate_currency(cls, v: Optional[str]) -> Optional[str]:
-        if v is None:
-            return v
-        allowed = {"USD", "INR", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD"}
-        v = v.upper()
-        if v not in allowed:
-            raise ValueError(f"Currency must be one of {allowed}")
-        return v
+        return validate_currency_code(v)
 
 
 class BudgetOut(BaseModel):

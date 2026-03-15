@@ -59,7 +59,7 @@ def budget_status(
                 month=budget.month,
                 year=budget.year,
                 spent=spent,
-                remaining=max(budget.limit_amount - spent, 0.0),
+                remaining=budget.limit_amount - spent,
                 is_over_budget=spent > budget.limit_amount,
             )
         )

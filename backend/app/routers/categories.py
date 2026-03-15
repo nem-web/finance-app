@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import get_current_user
 from app.database import get_db
-from app.models import Budget, Category, User
+from app.models import Budget, Category, Transaction, User
 from app.schemas import CategoryCreate, CategoryOut, CategoryUpdate
 
 router = APIRouter(prefix="/api/categories", tags=["categories"])
@@ -70,6 +70,11 @@ def delete_category(
             status_code=status.HTTP_409_CONFLICT,
             detail="Category has associated budgets; remove them first",
         )
+
+    # Nullify category_id on associated transactions before deleting
+    db.query(Transaction).filter(
+        Transaction.category_id == category_id, Transaction.user_id == current_user.id
+    ).update({"category_id": None})
 
     db.delete(category)
     db.commit()
