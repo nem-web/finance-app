@@ -36,7 +36,7 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
         preferred_currency=payload.preferred_currency,
     )
     db.add(user)
-    db.flush()  # get user.id without committing
+    db.flush()  # flush to get user.id before commit
 
     for name, cat_type in DEFAULT_CATEGORIES:
         db.add(Category(name=name, type=cat_type, user_id=user.id, is_default=True))

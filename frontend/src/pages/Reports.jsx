@@ -52,7 +52,10 @@ export default function Reports() {
     }
   };
 
-  useEffect(() => { fetchReports(); }, [startDate, endDate]);
+  useEffect(() => {
+    fetchReports();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startDate, endDate]);
 
   return (
     <div className="space-y-6">

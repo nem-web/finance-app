@@ -56,6 +56,8 @@ class UserOut(BaseModel):
 
 
 class UserUpdate(BaseModel):
+    """Fields are optional; None means 'no change'."""
+
     name: Optional[str] = None
     preferred_currency: Optional[str] = None
 
